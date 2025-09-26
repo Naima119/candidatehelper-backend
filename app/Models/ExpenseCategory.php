@@ -1,0 +1,23 @@
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ExpenseCategory extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['name','description','status'];
+
+    // Relationships
+    public function expenses()
+    {
+        return $this->hasMany(Expense::class,'category_id');
+    }
+
+    public function allocations()
+    {
+        return $this->hasMany(BudgetAllocation::class,'category_id');
+    }
+}
